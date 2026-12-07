@@ -1,13 +1,13 @@
-# Son ürünü atomik olarak ayırma
+# Atomically Reserve the Last Item
 
-İki ayrı süreç aynı SQLite dosyasında son ürünü almaya çalışır. Stok kontrolü ve azaltma tek koşullu UPDATE içindedir. Etkilenen satır sayısı bir ise rezervasyon başarılıdır. Bir süreç başarılı olur, diğeri stok kalmadığını görür.
+Two separate processes try to reserve the last item in the same SQLite database file. The stock check and decrement happen in a single conditional `UPDATE`. If one row is changed, the reservation succeeds. One process succeeds; the other sees that no stock remains.
 
-## Çalıştırma
+## Run
 
-Node.js 24 veya üstü yeterli. Harici paket kurulumu gerekmez.
+Node.js 24 or later is sufficient. No external packages are required.
 
 ```bash
 npm start
 ```
 
-Otomatik doğrulama için `npm test` çalıştır.
+Run `npm test` for automated verification.
